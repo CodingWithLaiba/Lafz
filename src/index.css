@@ -1,1 +1,55 @@
 @import "tailwindcss";
+
+@theme {
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+  --animate-pop: pop 0.12s ease-out;
+  --animate-flip: flip 0.6s ease-in-out both;
+  --animate-shake: shake 0.45s ease-in-out;
+  --animate-rise: rise 0.5s ease-out both;
+
+  @keyframes pop {
+    0% { transform: scale(0.85); }
+    60% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+  @keyframes flip {
+    0% { transform: rotateX(0); background-color: #1a1e38; border-color: #6b7399; }
+    49% { transform: rotateX(90deg); background-color: #1a1e38; border-color: #6b7399; }
+    51% { transform: rotateX(90deg); background-color: var(--to); border-color: var(--to-border); }
+    100% { transform: rotateX(0); background-color: var(--to); border-color: var(--to-border); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  background:
+    radial-gradient(circle at 50% -10%, #2a2160 0%, transparent 55%),
+    radial-gradient(circle at 85% 110%, #0d4a47 0%, transparent 45%),
+    #0e1020;
+  background-attachment: fixed;
+}
+
+.title-glow {
+  background: linear-gradient(90deg, #e9b44c, #f7e3a1, #e9b44c);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(233, 180, 76, 0.35));
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
