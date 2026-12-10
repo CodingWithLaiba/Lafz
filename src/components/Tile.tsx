@@ -2,12 +2,17 @@ import type { CSSProperties } from 'react'
 import type { TileState } from '../utils/evaluateGuess'
 
 const PALETTE = {
-  empty: { bg: 'transparent', border: '#2b3050', text: '#ffffff' },
-  filled: { bg: '#1a1e38', border: '#6b7399', text: '#ffffff' },
-  correct: { bg: '#1f9d8a', border: '#1f9d8a', text: '#ffffff' },
-  present: { bg: '#e9a23b', border: '#e9a23b', text: '#1a1200' },
-  absent: { bg: '#2a2f4d', border: '#2a2f4d', text: '#9aa3c7' },
+  empty: { bg: '#1f140d', border: '#49311d', text: '#f3e6cf' },
+  filled: { bg: '#c8a06a', border: '#a97d48', text: '#2a1b12' },
+  correct: { bg: '#2b8259', border: '#a88a46', text: '#ffffff' },
+  present: { bg: '#d99a2b', border: '#a8741b', text: '#1f1305' },
+  absent: { bg: '#2e2a27', border: '#1d1a18', text: '#f3e6cf' },
 }
+
+const RAISED_SHADOW =
+  'shadow-[inset_0_1px_1px_rgba(255,255,255,.28),inset_0_-4px_5px_rgba(0,0,0,.35),0_3px_5px_rgba(0,0,0,.45)]'
+const EMPTY_SHADOW =
+  'shadow-[inset_0_3px_7px_rgba(0,0,0,.75),inset_0_1px_2px_rgba(190,144,78,.18)]'
 
 interface Props {
   letter?: string
@@ -34,7 +39,7 @@ export default function Tile({ letter, state, reveal = false, index = 0 }: Props
   return (
     <div
       style={style}
-      className={`font-urdu flex h-16 w-16 items-center justify-center rounded-xl border-2 text-3xl shadow-lg sm:h-20 sm:w-20 ${anim}`}
+      className={`font-urdu flex h-[4.25rem] w-[4.25rem] items-center justify-center rounded-lg border-2 text-4xl sm:h-24 sm:w-24 sm:text-5xl ${look === 'empty' ? EMPTY_SHADOW : RAISED_SHADOW} ${anim}`}
     >
       <span className="leading-none">{letter}</span>
     </div>

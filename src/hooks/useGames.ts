@@ -103,7 +103,8 @@ export function useGame() {
   // Development helper only, never shown in the live app
   const resetToday = () => {
     setDailyGuesses([]);
-    setCurrent("");
+    setStats(EMPTY_STATS);
+    setCurrent('');
   };
 
   return {

@@ -13,8 +13,8 @@
     100% { transform: scale(1); }
   }
   @keyframes flip {
-    0% { transform: rotateX(0); background-color: #1a1e38; border-color: #6b7399; }
-    49% { transform: rotateX(90deg); background-color: #1a1e38; border-color: #6b7399; }
+    0% { transform: rotateX(0); background-color: #c8a06a; border-color: #a97d48; }
+    49% { transform: rotateX(90deg); background-color: #c8a06a; border-color: #a97d48; }
     51% { transform: rotateX(90deg); background-color: var(--to); border-color: var(--to-border); }
     100% { transform: rotateX(0); background-color: var(--to); border-color: var(--to-border); }
   }
@@ -29,27 +29,29 @@
   }
 }
 
+* { box-sizing: border-box; }
+html { min-height: 100%; background: #1b110b; }
 body {
   margin: 0;
   min-height: 100vh;
-  color: white;
-  background:
-    radial-gradient(circle at 50% -10%, #2a2160 0%, transparent 55%),
-    radial-gradient(circle at 85% 110%, #0d4a47 0%, transparent 45%),
-    #0e1020;
+  color: #f3e6cf;
+  background-color: #1b110b;
+  background-image:
+    radial-gradient(ellipse at 50% 10%, transparent 20%, rgba(8, 4, 2, .58) 100%),
+    repeating-linear-gradient(92deg, rgba(117, 75, 40, .10) 0, rgba(117, 75, 40, .10) 1px, transparent 1px, transparent 9px),
+    linear-gradient(90deg, #1b110b, #2a1b12 46%, #21150e 72%, #1b110b);
   background-attachment: fixed;
 }
 
 .title-glow {
-  background: linear-gradient(90deg, #e9b44c, #f7e3a1, #e9b44c);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 6s linear infinite;
-  filter: drop-shadow(0 0 18px rgba(233, 180, 76, 0.35));
+  color: #d7ad5a;
+  text-shadow: 0 1px 0 #f2d58c, 0 2px 0 #9a7130, 0 4px 1px #201207, 0 7px 8px rgba(0,0,0,.55);
 }
 
-@keyframes shimmer {
-  to { background-position: 200% center; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  .animate-pop, .animate-flip, .animate-shake, .animate-rise { animation: none !important; }
 }
+
+.plaque-studs::after { content: ""; position: absolute; inset: 6px; border-radius: .6rem; pointer-events: none; background-image: radial-gradient(circle at 5px 5px, #f0d58c 0 1.5px, transparent 2px), radial-gradient(circle at calc(100% - 5px) 5px, #f0d58c 0 1.5px, transparent 2px), radial-gradient(circle at 5px calc(100% - 5px), #f0d58c 0 1.5px, transparent 2px), radial-gradient(circle at calc(100% - 5px) calc(100% - 5px), #f0d58c 0 1.5px, transparent 2px); }
+

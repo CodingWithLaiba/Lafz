@@ -26,23 +26,25 @@ export default function Board({ guesses, current, answer, shake }: Props) {
   })
 
   return (
-    <div className="flex flex-col gap-2" dir="rtl">
-      {rows.map((row, r) => (
-        <div
-          key={r}
-          className={`flex gap-2 [perspective:600px] ${shake && r === guesses.length ? 'animate-shake' : ''}`}
-        >
-          {row.map((cell, i) => (
-            <Tile
-              key={i}
-              letter={cell.letter}
-              state={cell.state}
-              reveal={r === guesses.length - 1}
-              index={i}
-            />
-          ))}
-        </div>
-      ))}
+    <div className="rounded-xl border border-[#a9823d] bg-[linear-gradient(110deg,#6b4426,#4a2e1a_45%,#6b4426)] p-1.5 shadow-[inset_0_1px_2px_#d5ae66,inset_0_-4px_6px_#2a170b,0_4px_8px_#090503]" dir="rtl">
+      <div className="flex flex-col gap-1 rounded-lg bg-[#25221f] p-1">
+        {rows.map((row, r) => (
+          <div
+            key={r}
+            className={`flex gap-1 [perspective:600px] ${shake && r === guesses.length ? 'animate-shake' : ''}`}
+          >
+            {row.map((cell, i) => (
+              <Tile
+                key={i}
+                letter={cell.letter}
+                state={cell.state}
+                reveal={r === guesses.length - 1}
+                index={i}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
